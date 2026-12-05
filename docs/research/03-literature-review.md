@@ -12,7 +12,7 @@ Zerihun et al. (2023), from EIAR's Kulumsa Agricultural Research Center, report 
 
 Meyer et al. (2021) analyze Ethiopian field surveillance data for stem, stripe, and leaf rust over 2010–2019. Their paper reports surveillance attributes including survey date, coordinates, altitude, field size, crop stage, variety, and disease incidence/severity; it also provides data and scripts through a linked repository. This is a promising source for studying environmental/context representation and spatial/temporal evaluation, subject to inspecting the actual data, access terms, missingness, and unit of observation. These records are not the same as labeled close-up images or farmer-entered symptom reports. (R3)
 
-Getachew's Mendeley record (2021) describes a Holeta wheat leaf image dataset with 208 stripe-rust, 102 healthy, and 97 Septoria images, labeled with pathologist assistance and licensed CC BY 4.0. The record reports 90% test accuracy for one published experiment. That number is the contributor's reported result, not a reproduced or transferable project result. The sample is small, class counts are unequal, and the archive must be inspected for duplicates, acquisition grouping, labels, and split leakage before experimentation. (R2)
+Getachew's Mendeley record (2021) describes a Holeta wheat leaf image dataset with 208 stripe-rust, 102 healthy, and 97 Septoria images, labeled with pathologist assistance and licensed CC BY 4.0. The record reports 90% test accuracy for one published experiment. That number is the contributor's reported result, not a reproduced or transferable project result. The sample is small, class counts are unequal, and the archive must be inspected for duplicates, acquisition grouping, labels, and split leakage before experimentation. A separate Open Plant Image Archive (OPIA) listing describes a 1.5 GB LeafW archive and says that OPIA is free for academic use only, while Mendeley lists 1.41 GB and CC BY 4.0. Resolve whether these are the same files and which terms apply to the actual copy before use. (R2, R12)
 
 ## Maize and teff disease evidence
 
@@ -22,18 +22,26 @@ The Ministry of Agriculture's maize production package lists Turcicum leaf bligh
 
 The EIAR-hosted record on emerged plant virus diseases discusses maize lethal necrosis and other viruses, and explicitly states that local epidemiological studies are needed for sustainable management. Its record lists no license. Use it as a bibliographic lead and evidence for research context; do not redistribute its content or assume its linked report is open-licensed. (R6)
 
+Adege et al. (2026, journal pre-proof) report a maize leaf image study and link a Mendeley dataset record. The paper describes images from Ethiopian field work combined with public datasets; the Mendeley record describes multi-source African maize images and lists CC BY 4.0. The paper's reported performance is not a project result. Before use, reconcile the class counts and taxonomy described on the dataset page and paper, inspect image provenance, identify which images are Ethiopian field images, check for duplicates and source leakage, and create a source-held-out split. (R13)
+
+Two Tanzania maize dataset records provide possible external comparison data, not Ethiopian validation data. A 2025 Zenodo record from TARI lists healthy maize and images for maize lethal necrosis, Exserohilum turcicum, and maize streak virus; it is CC BY 4.0 and lists files totaling about 851 MB. A separate 2025 Tanzania dataset record describes 243,539 labeled images across healthy, maize lethal necrosis, and maize streak virus, lists CC BY 4.0, and has about 39.7 GB of files. These archives are costly to download and process for a four-week prototype. Both require annotation and image-quality checks and cannot stand in for Ethiopian field evaluation. (R14, R15)
+
+Degete (2021), affiliated with EIAR's Debre Zeit Agricultural Research Center, reviews teff diseases and provides symptom and management descriptions for leaf rust and head smudge. The review describes teff rust as localized and season-dependent, and notes that field yield loss was not known in the source it cites. It discusses early planting and early-maturing varieties as cultural measures for teff rust, with chemical management dependent on context. For head smudge, it lists tolerant genotypes, residue management, crop rotation, and disease-free seed. These are literature-reported options, not universal instructions; verify current regional recommendations and cultivar constraints before display. The review does not establish national prevalence or a validated diagnostic model. (R16)
+
 ## Dataset landscape and implications
 
 The Ethiopian Agricultural Datahub is a useful discovery catalog, but catalog entries must be filtered by actual study location and intended task. A search result can be associated with a CIMMYT Ethiopia collection while describing data from Nigeria. The catalog is not itself a diagnosis dataset. (R8)
 
-The strongest candidate data leads found so far are complementary rather than interchangeable:
+Candidate data leads are complementary rather than interchangeable:
 
-1. Wheat leaf images from Holeta: small, three classes, potential image-classification experiment.
-2. Wheat rust surveillance records: spatial/temporal observations with severity/incidence and crop context, potential epidemiology/ranking research.
-3. Southwestern Oromia cereal disease survey: local prevalence/incidence/severity evidence, but not identified here as a machine-readable observation dataset.
+1. Wheat leaf images from Holeta: small, three classes, possible image-classification experiment, with a copy/license discrepancy to resolve.
+2. Wheat rust surveillance records: spatial and temporal observations with severity/incidence and crop context, potential epidemiology/ranking research.
+3. Maize images: a recent mixed-source Mendeley collection with some Ethiopian field images, plus Tanzania datasets for external/domain comparison. The image provenance and split safety have not been audited.
+4. Southwestern Oromia cereal disease survey: local prevalence/incidence/severity evidence, but not identified here as a machine-readable observation dataset.
+5. Teff: disease literature is available, but no labeled Ethiopian teff image dataset was identified in this search pass. This does not prove that none exists.
 
-Do not pool these sources into a single classifier without reconciling labels, units, sampling frame, and target. Keep source datasets separate and preserve the originals.
+Do not pool these sources into a single classifier without reconciling labels, units, sampling frame, rights, and target. Keep source datasets separate and preserve the originals. No dataset has yet been downloaded or accepted into `data/raw/`.
 
 ## Methodological consequence
 
-The initial prediction engine should be a transparent evidence-ranking baseline. It can be evaluated for correctness of evidence retrieval, missing-information handling, and expert review of case rankings. Supervised ML is conditional on a completed data audit. A wheat image experiment, if undertaken, should be explicitly limited to the classes and acquisition conditions represented in that archive. No performance result is claimed in this review.
+The initial prediction engine should be a transparent evidence-ranking baseline. It can be evaluated for correctness of evidence retrieval, missing-information handling, and expert review of case rankings. Supervised ML remains conditional on a completed data audit, even though wheat and maize image candidates now exist. Any model must be tested by source/location and limited to the classes and acquisition conditions actually represented. No project performance result is claimed in this review.

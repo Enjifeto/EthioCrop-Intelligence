@@ -41,6 +41,21 @@ Accessed 4 December 2026 unless noted otherwise. This register distinguishes sou
 <a id="r11"></a>
 **“A survey on using deep learning techniques for plant disease diagnosis and recommendations for development of appropriate tools.”** *Smart Agricultural Technology* (2022). [Publisher page](https://www.sciencedirect.com/science/article/pii/S277237552200048X). Reviews dataset and field generalization concerns, including limits of controlled-image conditions. Verify bibliographic author/page details when completing the formal literature review.
 
+<a id="r12"></a>
+**R12. Open Plant Image Archive (OPIA).** *LeafW dataset record and platform terms.* The dataset record lists 407 wheat leaf images and a 1.5 GB archive; OPIA states the platform is free for academic use only. [Dataset record](https://ngdc.cncb.ac.cn/opia/dataset/datasets?dataId=16) and [OPIA home](https://ngdc.cncb.ac.cn/opia/). Its relation to the Mendeley-hosted Wheat Leaf Dataset (R2) and applicable rights for a downloaded copy remain to be verified.
+
+<a id="r13"></a>
+**Adege, A. B., Murugan, T., Mohamed, A. A., Ahamed, N. N., Megersa, Z. M., Alemu, G., Hasen, J. Y., & Abebe, N. A.** (2026). "YOLO-Based Transfer Learning for Accurate and Efficient Pest-and-Disease Classifier of Maize Crop." *Array* (journal pre-proof). [https://doi.org/10.1016/j.array.2026.101170](https://doi.org/10.1016/j.array.2026.101170). The paper links the processed *Maize Crop Disease (Leaf)* record, Mendeley Data V1, DOI [10.17632/6w6gsvghfw.1](https://doi.org/10.17632/6w6gsvghfw.1). The Mendeley record lists CC BY 4.0. Inspect the files and provenance; the paper's reported results are not project results.
+
+<a id="r14"></a>
+**Tanzania Agricultural Research Institution (TARI).** (2025). *Image dataset of healthy and pathogen-affected maize leaves with suggested control measures.* Zenodo, version 1. DOI: [10.5281/zenodo.17085836](https://doi.org/10.5281/zenodo.17085836). The record lists CC BY 4.0 and Tanzania collection context. It includes healthy maize and folders for maize lethal necrosis, *Exserohilum turcicum*, and maize streak virus; the record lists files totaling about 851 MB. Check the record's note about unavailable suggested controls and inspect files before use.
+
+<a id="r15"></a>
+**Mduma, N., Laizer, H., & Kiriba, D.** (2025). *A Labeled Dataset of Healthy and Diseased Maize from Tanzania.* Zenodo, version 1. DOI: [10.5281/zenodo.15685236](https://doi.org/10.5281/zenodo.15685236). The record describes 243,539 labeled images across healthy, maize lethal necrosis, and maize streak virus classes, lists CC BY 4.0, and lists about 39.7 GB of files. Tanzania collection context limits its use as external comparison data; it is not Ethiopian validation.
+
+<a id="r16"></a>
+**Degete, A. G.** (2021). "Major Tef Diseases in Ethiopia and their Management." *International Journal of Research Studies in Agricultural Sciences, 7*(2), 31-37. [https://doi.org/10.20431/2454-6224.0702005](https://doi.org/10.20431/2454-6224.0702005). Author affiliation: EIAR Debre Zeit Agricultural Research Center. The open-access review discusses teff rust and head smudge symptoms and management. Verify each practice against current local guidance before using it as a recommendation.
+
 ## Source-use notes
 
 - R1 supports the crop shortlisting rationale only for its stated season and survey coverage.
@@ -49,4 +64,8 @@ Accessed 4 December 2026 unless noted otherwise. This register distinguishes sou
 - R4 and R5 provide geographically bounded disease evidence; do not extrapolate prevalence nationally.
 - R6 has no license listed in its catalog record.
 - R7 and R9 are leads for locally relevant management guidance; every displayed recommendation needs a specific claim-to-source review.
+- R12 identifies a rights/hosting discrepancy for a wheat-image mirror; resolve it before adopting files.
+- R13 is a recent mixed-source maize image lead. Its paper's reported results are not project results; inspect provenance and split leakage risks.
+- R14 and R15 are Tanzania datasets, not Ethiopian field validation data.
+- R16 supports teff disease literature review; do not turn its older, context-specific management discussion into an unconditional prescription.
 - No project model performance or farmer-utility result is reported in this register.

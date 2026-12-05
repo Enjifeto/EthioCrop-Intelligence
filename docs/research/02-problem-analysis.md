@@ -20,15 +20,15 @@ Local disease evidence adds feasibility:
 
 | Crop | Candidate | Evidence for inclusion | Evidence limit / follow-up |
 |---|---|---|---|
-| Wheat | Stripe rust | Local wheat image dataset from Holeta; national-scale surveillance literature studies wheat rust. | Image set is small (208 stripe-rust images per its record). Inspect images, labels, and grouping before any split or training. |
+| Wheat | Stripe rust | Local wheat image dataset from Holeta; national-scale surveillance literature studies wheat rust. | Image set is small (208 stripe-rust images per its record). Mendeley and OPIA records show different platform terms; reconcile the copy and license before use. |
 | Wheat | Septoria | Holeta image dataset includes a Septoria class. | Dataset record does not establish broad field representativeness or disease taxonomy equivalence. |
 | Wheat | Fusarium head blight | EIAR-affiliated southeastern Ethiopia survey reports it among economically important observed diseases; MoA wheat documents include FHB. | Head symptoms differ from leaf image task. Need sourced symptom and management entries. |
-| Maize | Turcicum leaf blight | Listed by MoA maize production package and recorded in southwestern Oromia survey. | Survey is regional; visually similar leaf lesions require differential evidence. |
+| Maize | Turcicum leaf blight | Listed by MoA maize production package and recorded in southwestern Oromia survey; maize image datasets also include this class. | Survey is regional; available images include Tanzania or mixed-source African data. Assess domain shift and visually similar leaf lesions. |
 | Maize | Gray leaf spot | Listed in MoA maize package and recorded in the southwestern Oromia survey. | Need verify field symptom descriptions and distinguishing signs against authoritative sources. |
-| Maize | Maize lethal necrosis | EIAR record describes MLN among important emerging plant viruses; survey records it; MoA package lists it. | Suspected viral disease can warrant expert confirmation. Avoid treatment or destruction instructions without validated local guidance. |
+| Maize | Maize lethal necrosis | EIAR record describes MLN among important emerging plant viruses; survey records it; MoA package lists it; image datasets include the class. | Suspected viral disease can warrant expert confirmation. Avoid treatment or destruction instructions without validated local guidance. |
 | Maize | Common smut | Listed in MoA maize package and recorded in the southwestern Oromia survey. | Confirm standard terminology and sourced symptoms; distinguish common from head smut. |
-| Teff | Leaf rust | Recorded in the southwestern Oromia survey; teff disease literature exists. | Evidence found in this pass is localized; seek EIAR/MoA disease-specific guidance. |
-| Teff | Head smudge | Recorded in the southwestern Oromia survey; separate field/lab work investigates teff head smudge. | Do not generalize fungicide trial findings into advice until location, registration, dose, and source are checked. |
+| Teff | Leaf rust | Recorded in the southwestern Oromia survey; an EIAR-affiliated review describes symptoms and cultural management options. | Review describes localized/season-dependent occurrence; confirm current regional guidance and cultivar constraints. |
+| Teff | Head smudge | Recorded in the southwestern Oromia survey; an EIAR-affiliated review describes symptoms and cultural management options. | Do not generalize trial findings or chemical advice; confirm current local guidance. |
 | Teff | Zonate eye spot | Recorded in the southwestern Oromia survey. | Need additional independent Ethiopian source and sourced symptom/differential details. |
 
 The candidate table is a literature-search boundary, not an assertion that the system can distinguish all ten conditions. If a candidate cannot be supported by clear, traceable symptoms and safe follow-up guidance, remove it or represent it only as an expert-referral concern.

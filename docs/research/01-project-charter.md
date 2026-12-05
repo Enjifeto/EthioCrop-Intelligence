@@ -51,5 +51,6 @@ For planning, assume an Ethiopia-wide classroom prototype for extension workers.
 
 - Confirm the intended user and first geographic region.
 - Confirm which of the ten candidate problems have adequate symptom and management evidence.
-- Confirm the wheat image archive's current accessibility, integrity, class labels, and usable split strategy.
+- Confirm the wheat archive's file identity, accessibility, license, integrity, class labels, and usable split strategy.
+- Confirm the maize archive's file taxonomy, image provenance, accessibility, and whether Ethiopian images can be separated for a source-held-out evaluation.
 - Decide whether the first demonstration is symptom-only, image-assisted, or both after the data audit.
