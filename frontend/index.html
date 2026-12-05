@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7ef">
+    <title>EthioCrop Intelligence</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #18352e;
+            --muted: #65756d;
+            --green: #226b4b;
+            --leaf: #dcebdc;
+            --paper: #fff;
+            --line: #dce3da;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7ef;
+            color: var(--ink);
+            font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif
+        }
+
+        header {
+            background: #173d32;
+            color: white;
+            padding: 22px max(24px, calc((100vw - 1040px)/2));
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            align-items: center
+        }
+
+        .brand {
+            font-weight: 750;
+            letter-spacing: .01em
+        }
+
+        header span {
+            color: #c5ddce;
+            font-size: .9rem
+        }
+
+        main {
+            max-width: 1040px;
+            padding: 38px 22px 64px;
+            margin: auto
+        }
+
+        .hero {
+            max-width: 740px;
+            margin: 0 0 30px
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            font-size: .75rem
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.07;
+            margin: 10px 0 14px;
+            letter-spacing: -.035em
+        }
+
+        h2 {
+            margin: 0 0 14px;
+            font-size: 1.25rem
+        }
+
+        p {
+            margin: 0 0 12px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+            gap: 20px;
+            align-items: start
+        }
+
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 6px 20px #18352e0b
+        }
+
+        label {
+            display: block;
+            font-weight: 650;
+            margin: 18px 0 7px
+        }
+
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #c9d5cb;
+            border-radius: 9px;
+            padding: 12px;
+            color: var(--ink);
+            background: white;
+            font: inherit
+        }
+
+        fieldset {
+            border: 0;
+            padding: 0;
+            margin: 0
+        }
+
+        .symptoms {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px
+        }
+
+        .symptom {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 11px;
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+            font-size: .92rem;
+            cursor: pointer
+        }
+
+        .symptom input {
+            margin-top: 5px;
+            accent-color: var(--green)
+        }
+
+        button {
+            border: 0;
+            border-radius: 9px;
+            background: var(--green);
+            color: white;
+            font: inherit;
+            font-weight: 700;
+            padding: 13px 18px;
+            cursor: pointer;
+            margin-top: 18px
+        }
+
+        button:hover {
+            background: #18573c
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: wait
+        }
+
+        .notice {
+            background: #edf4e8;
+            border-left: 4px solid #79a86a;
+            padding: 13px 14px;
+            border-radius: 5px;
+            margin-top: 18px;
+            font-size: .9rem
+        }
+
+        .result {
+            border-top: 1px solid var(--line);
+            padding: 15px 0 8px
+        }
+
+        .result h3 {
+            margin: 0 0 4px;
+            font-size: 1.05rem
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--leaf);
+            border-radius: 100px;
+            padding: 2px 9px;
+            font-size: .8rem;
+            color: #24583a;
+            margin: 4px 4px 0 0
+        }
+
+        .result small {
+            color: var(--muted);
+            display: block;
+            margin-top: 8px
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 8px 0
+        }
+
+        .empty {
+            padding: 15px;
+            background: #f7f8f4;
+            border-radius: 10px;
+            color: var(--muted)
+        }
+
+        footer {
+            margin-top: 24px;
+            color: var(--muted);
+            font-size: .82rem
+        }
+
+        a {
+            color: var(--green)
+        }
+
+        #history {
+            margin-top: 16px
+        }
+
+        @media(max-width:720px) {
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 2px
+            }
+
+            main {
+                padding-top: 26px
+            }
+
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .symptoms {
+                grid-template-columns: 1fr
+            }
+
+            .card {
+                padding: 19px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">EthioCrop Intelligence</div><span>Evidence-led crop problem investigation</span>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="eyebrow">Research prototype · maize symptom explorer</div>
+            <h1>Start with what you can observe.</h1>
+            <p class="muted">Choose a crop and the symptoms you see. The system compares them with a small, cited
+                Ethiopian extension reference and shows what to investigate next.</p>
+        </section>
+        <div class="layout">
+            <section class="card" aria-labelledby="form-title">
+                <h2 id="form-title">Describe the affected crop</h2>
+                <form id="check-form">
+                    <label for="crop">Crop</label><select id="crop" required></select>
+                    <fieldset>
+                        <legend class="muted">Select all symptoms you have observed. Leave unchecked if unsure.</legend>
+                        <div class="symptoms" id="symptom-list"></div>
+                    </fieldset>
+                    <label for="notes">Additional notes <span class="muted">(optional)</span></label>
+                    <textarea id="notes" rows="3" maxlength="500"
+                        placeholder="When did it start? Are several plants affected?"></textarea>
+                    <button id="submit" type="submit">Compare observations</button>
+                </form>
+                <div class="notice"><strong>Use this as a starting point.</strong> A symptom match is not a diagnosis.
+                    This prototype does not recommend pesticide use.</div>
+            </section>
+            <section class="card" aria-live="polite" aria-labelledby="results-title">
+                <h2 id="results-title">Investigation results</h2>
+                <div id="results" class="empty">Your results will appear here after you compare observations.</div>
+                <div id="history"></div>
+            </section>
+        </div>
+        <footer>Symptom descriptions: Teklewold et al. (2017), <em>A Quality Protein Maize Manual for Agricultural
+                Extension Workers in Ethiopia</em>, pp. 23–26. <a
+                href="https://nume.cimmyt.org/wp-content/uploads/sites/15/2018/02/A-Quality-Protein-Maize-QPM-manual-for-agricltural-extension-workers-in-Ethiopia.pdf"
+                target="_blank" rel="noreferrer">Open source manual</a>. Ranking is unvalidated and does not indicate
+            probability.</footer>
+    </main>
+    <script>
+        const cropSelect = document.querySelector('#crop');
+        const symptomsBox = document.querySelector('#symptom-list');
+        const resultsBox = document.querySelector('#results');
+        const historyBox = document.querySelector('#history');
+        const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        async function getJson(url, options) {
+            const response = await fetch(url, options);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.detail?.message || data.detail || 'Request failed');
+            return data;
+        }
+        async function loadCrops() {
+            const crops = await getJson('/api/crops');
+            cropSelect.innerHTML = crops.map(c => `<option value="${esc(c.id)}">${esc(c.name)}${c.id !== 'maize' ? ' — evidence not yet encoded' : ''}</option>`).join('');
+            await loadSymptoms();
+        }
+        async function loadSymptoms() {
+            const symptoms = await getJson(`/api/symptoms?crop_id=${encodeURIComponent(cropSelect.value)}`);
+            symptomsBox.innerHTML = symptoms.length ? symptoms.map(s => `<label class="symptom"><input type="checkbox" value="${esc(s.id)}"><span>${esc(s.label)}</span></label>`).join('') : '<p class="empty">Symptom evidence for this crop has not been added yet. Select maize to try the current research prototype.</p>';
+        }
+        function renderResult(data) {
+            const items = data.results.map(item => `<article class="result"><h3>${esc(item.name)}</h3><span class="muted">Matched observations:</span> ${item.matched_symptoms.map(s => `<span class="tag">${esc(s)}</span>`).join('')}<small>${esc(item.evidence_note)} <a href="https://nume.cimmyt.org/wp-content/uploads/sites/15/2018/02/A-Quality-Protein-Maize-QPM-manual-for-agricltural-extension-workers-in-Ethiopia.pdf" target="_blank" rel="noreferrer">Source ${esc(item.source)}</a></small></article>`).join('');
+            resultsBox.className = '';
+            resultsBox.innerHTML = `<p><strong>${esc(data.message)}</strong></p>${items || '<p class="empty">No supported candidate was returned.</p>'}<h3>What to do next</h3><ul>${data.next_steps.map(s => `<li>${esc(s)}</li>`).join('')}</ul><details><summary>Limits of this result</summary><ul>${data.limitations.map(s => `<li>${esc(s)}</li>`).join('')}</ul></details>`;
+        }
+        document.querySelector('#crop').addEventListener('change', loadSymptoms);
+        document.querySelector('#check-form').addEventListener('submit', async event => {
+            event.preventDefault(); const button = document.querySelector('#submit'); button.disabled = true; button.textContent = 'Comparing…';
+            try {
+                const symptom_ids = [...symptomsBox.querySelectorAll('input:checked')].map(input => input.value);
+                const data = await getJson('/api/predictions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ crop_id: cropSelect.value, symptom_ids, notes: document.querySelector('#notes').value || null }) });
+                renderResult(data); await loadHistory();
+            } catch (error) { resultsBox.className = 'empty'; resultsBox.textContent = `Could not get a result: ${error.message}`; }
+            finally { button.disabled = false; button.textContent = 'Compare observations'; }
+        });
+        async function loadHistory() {
+            const history = await getJson('/api/predictions/history?limit=5');
+            historyBox.innerHTML = history.length ? `<details><summary>Recent checks (${history.length})</summary><ul>${history.map(item => `<li>${esc(new Date(item.created_at + 'Z').toLocaleString())}: ${esc(item.status.replaceAll('_', ' '))}</li>`).join('')}</ul></details>` : '';
+        }
+        Promise.all([loadCrops(), loadHistory()]).catch(error => { resultsBox.className = 'empty'; resultsBox.textContent = `The service could not load: ${error.message}`; });
+    </script>
+</body>
+
+</html>

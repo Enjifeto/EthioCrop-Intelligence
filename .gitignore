@@ -1,0 +1,6 @@
+# Original datasets are kept locally and are not committed to Git.
+/data/raw/**
+*.sqlite3
+.venv/
+__pycache__/
+.pytest_cache/

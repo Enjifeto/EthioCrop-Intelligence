@@ -59,6 +59,9 @@ Accessed 4 December 2026 unless noted otherwise. This register distinguishes sou
 <a id="r17"></a>
 **Villamar-Barros, H., Coronel-Reyes, J., Vergara-Lozano, V., & Haro-Sarango, A.** (2026). "Class-Source Confounding and Task-Dependent Architecture Rankings in a Multi-Source Benchmark for Maize Disease and Pest Image Classification." *AgriEngineering, 8*(12), 515. Published 27 November 2026. [https://doi.org/10.3390/agriengineering8120515](https://doi.org/10.3390/agriengineering8120515). The study's retrospective audit examines the same Mendeley maize collection, documents source-label association and transformed-image overlap, and publishes a reproducibility record at [Zenodo 10.5281/zenodo.24284811](https://doi.org/10.5281/zenodo.24284811). It excludes original source photographs and notes unresolved image-rights/provenance limits. Its reported analyses are not project results.
 
+<a id="r18"></a>
+**Teklewold, A., Kelemu, K., Tadesse, A., & Wegary, D.** (2017). *A Quality Protein Maize (QPM) Manual for Agricultural Extension Workers in Ethiopia.* CIMMYT, Addis Ababa. [Manual PDF](https://nume.cimmyt.org/wp-content/uploads/sites/15/2018/02/A-Quality-Protein-Maize-QPM-manual-for-agricltural-extension-workers-in-Ethiopia.pdf). Pages 23–26 describe maize turcicum leaf blight, gray leaf spot, common leaf rust, maize streak virus, and maize lethal necrosis. The symptom descriptions support the initial prototype's symptom vocabulary. The manual is specific to QPM extension and dates from 2017; management advice requires current local review before display.
+
 ## Source-use notes
 
 - R1 supports the crop shortlisting rationale only for its stated season and survey coverage.
@@ -72,4 +75,5 @@ Accessed 4 December 2026 unless noted otherwise. This register distinguishes sou
 - R14 and R15 are Tanzania datasets, not Ethiopian field validation data.
 - R16 supports teff disease literature review; do not turn its older, context-specific management discussion into an unconditional prescription.
 - R17 is a third-party audit of the candidate maize archive and supports excluding it from the first supervised benchmark; it does not establish performance for EthioCrop Intelligence.
+- R18 supports the first maize symptom descriptions and identification vocabulary; it does not validate the prototype's ranking accuracy or justify current pesticide advice.
 - No project model performance or farmer-utility result is reported in this register.
