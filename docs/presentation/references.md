@@ -56,6 +56,9 @@ Accessed 4 December 2026 unless noted otherwise. This register distinguishes sou
 <a id="r16"></a>
 **Degete, A. G.** (2021). "Major Tef Diseases in Ethiopia and their Management." *International Journal of Research Studies in Agricultural Sciences, 7*(2), 31-37. [https://doi.org/10.20431/2454-6224.0702005](https://doi.org/10.20431/2454-6224.0702005). Author affiliation: EIAR Debre Zeit Agricultural Research Center. The open-access review discusses teff rust and head smudge symptoms and management. Verify each practice against current local guidance before using it as a recommendation.
 
+<a id="r17"></a>
+**Villamar-Barros, H., Coronel-Reyes, J., Vergara-Lozano, V., & Haro-Sarango, A.** (2026). "Class-Source Confounding and Task-Dependent Architecture Rankings in a Multi-Source Benchmark for Maize Disease and Pest Image Classification." *AgriEngineering, 8*(12), 515. Published 27 November 2026. [https://doi.org/10.3390/agriengineering8120515](https://doi.org/10.3390/agriengineering8120515). The study's retrospective audit examines the same Mendeley maize collection, documents source-label association and transformed-image overlap, and publishes a reproducibility record at [Zenodo 10.5281/zenodo.24284811](https://doi.org/10.5281/zenodo.24284811). It excludes original source photographs and notes unresolved image-rights/provenance limits. Its reported analyses are not project results.
+
 ## Source-use notes
 
 - R1 supports the crop shortlisting rationale only for its stated season and survey coverage.
@@ -68,4 +71,5 @@ Accessed 4 December 2026 unless noted otherwise. This register distinguishes sou
 - R13 is a recent mixed-source maize image lead. Its paper's reported results are not project results; inspect provenance and split leakage risks.
 - R14 and R15 are Tanzania datasets, not Ethiopian field validation data.
 - R16 supports teff disease literature review; do not turn its older, context-specific management discussion into an unconditional prescription.
+- R17 is a third-party audit of the candidate maize archive and supports excluding it from the first supervised benchmark; it does not establish performance for EthioCrop Intelligence.
 - No project model performance or farmer-utility result is reported in this register.
