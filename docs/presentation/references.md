@@ -42,7 +42,7 @@ Accessed 4 December 2026 unless noted otherwise. This register distinguishes sou
 **“A survey on using deep learning techniques for plant disease diagnosis and recommendations for development of appropriate tools.”** *Smart Agricultural Technology* (2022). [Publisher page](https://www.sciencedirect.com/science/article/pii/S277237552200048X). Reviews dataset and field generalization concerns, including limits of controlled-image conditions. Verify bibliographic author/page details when completing the formal literature review.
 
 <a id="r12"></a>
-**R12. Open Plant Image Archive (OPIA).** *LeafW dataset record and platform terms.* The dataset record lists 407 wheat leaf images and a 1.5 GB archive; OPIA states the platform is free for academic use only. [Dataset record](https://ngdc.cncb.ac.cn/opia/dataset/datasets?dataId=16) and [OPIA home](https://ngdc.cncb.ac.cn/opia/). Its relation to the Mendeley-hosted Wheat Leaf Dataset (R2) and applicable rights for a downloaded copy remain to be verified.
+**R12. Open Plant Image Archive (OPIA).** *LeafW dataset record and platform terms.* Accessed 6 December 2026. The dataset record lists 407 wheat leaf images, a 1.5 GB archive, Ethiopia as the sampling location, and Canon EOS 6D Mark III as equipment; it cites a Kaggle dataset URL. OPIA states the platform is free for academic use only. [Dataset record](https://ngdc.cncb.ac.cn/opia/dataset/datasets?dataId=16) and [OPIA home](https://ngdc.cncb.ac.cn/opia/). The relationship to the Mendeley-hosted Wheat Leaf Dataset (R2), identity of files, and applicable terms for a Kaggle copy remain unverified.
 
 <a id="r13"></a>
 **Adege, A. B., Murugan, T., Mohamed, A. A., Ahamed, N. N., Megersa, Z. M., Alemu, G., Hasen, J. Y., & Abebe, N. A.** (2026). "YOLO-Based Transfer Learning for Accurate and Efficient Pest-and-Disease Classifier of Maize Crop." *Array* (journal pre-proof). [https://doi.org/10.1016/j.array.2026.101170](https://doi.org/10.1016/j.array.2026.101170). The paper links the processed *Maize Crop Disease (Leaf)* record, Mendeley Data V1, DOI [10.17632/6w6gsvghfw.1](https://doi.org/10.17632/6w6gsvghfw.1). The Mendeley record lists CC BY 4.0. Inspect the files and provenance; the paper's reported results are not project results.
@@ -73,7 +73,7 @@ Accessed 4 December 2026 unless noted otherwise. This register distinguishes sou
 - R4 and R5 provide geographically bounded disease evidence; do not extrapolate prevalence nationally.
 - R6 has no license listed in its catalog record.
 - R7 and R9 are leads for locally relevant management guidance; every displayed recommendation needs a specific claim-to-source review.
-- R12 identifies a rights/hosting discrepancy for a wheat-image mirror; resolve it before adopting files.
+- R12 and the Holeta dataset audit document differing public metadata and hosting terms; they do not prove the records are the same files. Resolve copy identity and applicable rights before adoption.
 - R13 is a recent mixed-source maize image lead. Its paper's reported results are not project results; inspect provenance and split leakage risks.
 - R14 and R15 are Tanzania datasets, not Ethiopian field validation data.
 - R16 supports teff disease literature review; do not turn its older, context-specific management discussion into an unconditional prescription.

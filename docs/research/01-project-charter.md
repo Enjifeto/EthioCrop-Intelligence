@@ -55,6 +55,6 @@ For planning, assume an Ethiopia-wide classroom prototype for extension workers.
 
 - Confirm the intended user and first geographic region.
 - Confirm which of the ten candidate problems have adequate symptom and management evidence.
-- Confirm the wheat archive's file identity, accessibility, license, integrity, class labels, and usable split strategy.
+- Confirm the wheat archive's file identity, accessibility, license, integrity, class labels, and usable split strategy using the [metadata and provenance gate](07-holeta-wheat-dataset-audit.md).
 - Keep the 6.55 GB mixed-source maize archive out of the first supervised benchmark due to the published file-level audit's class/source confounding and split-dependency findings; reconsider only for a separately scoped domain-shift analysis.
 - Decide whether the first demonstration is symptom-only, image-assisted, or both after the data audit.
