@@ -6,7 +6,7 @@ Because an audited, representative labeled dataset has not been adopted, the fir
 
 ## Explanation and uncertainty
 
-Each result includes matched observations, per-symptom evidence notes, source pages and URL, and explicitly reported absent symptoms. The response states that this is not a diagnosis and gives no probability. With no observed symptoms it asks for more information; with no supported matches it recommends expert assessment. The first symptom vocabulary is limited to selected maize conditions from source R18 and has not been evaluated against farmer cases.
+Each result includes matched observations, per-symptom evidence notes, source pages and URL, and explicitly reported absent symptoms. The response states that this is not a diagnosis and gives no probability. With no observed symptoms it asks for more information; with no supported matches it recommends expert assessment. Selected problems across maize, wheat, and teff use sources R16, R18, and R19. The mappings have not been evaluated against farmer cases.
 
 ## Evaluation boundary
 

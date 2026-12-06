@@ -6,10 +6,10 @@ EthioCrop Intelligence is a research prototype for helping users investigate cro
 
 - Responsive browser interface for entering crop observations.
 - FastAPI endpoints for health, crops, problems, symptoms, predictions, and history detail.
-- A transparent symptom-overlap baseline for five maize problem candidates, sourced to an Ethiopian extension manual (R18 in the source register).
-- A source-controlled evidence file at `data/knowledge_base/maize.json`, validated and seeded into SQLite tables for crops, problems, symptoms, sources, and problem-symptom evidence. Prediction history is also stored in SQLite.
+- A transparent symptom-overlap baseline for 11 selected conditions across maize, wheat, and teff, with symptom claims linked to sources R16, R18, or R19.
+- Source-controlled crop evidence files in `data/knowledge_base/`, validated and seeded into SQLite tables for crops, problems, symptoms, sources, and problem-symptom evidence. Prediction history is also stored in SQLite.
 - Users can state that a symptom was seen, not seen, or are unsure. Unselected symptoms remain unknown.
-- Wheat and teff are listed as future candidate crops, but their symptom knowledge is not encoded yet.
+- The wheat evidence uses an Oromia project report; teff evidence uses an Ethiopian disease review. These do not represent all production regions or seasons.
 - No trained ML model, measured accuracy, calibrated probability, pesticide prescription, or claim of national validation.
 
 ## Technology
@@ -54,4 +54,4 @@ Original datasets belong under `data/raw/` and are excluded from Git. The SQLite
 
 ## Limitations and next work
 
-Current symptom descriptions are based on one 2017 Ethiopian QPM extension manual and are not validated against field observations. The ranking is a count of matching symptom terms, not a model confidence score. Similar diseases can share symptoms, and the evidence set is incomplete. Next work is to review authoritative symptom and safe referral guidance for each condition, involve local agricultural expertise, then expand the knowledge set and evaluate cases before considering supervised models.
+Current symptom descriptions come from three sources with different scopes: a 2017 Ethiopian QPM maize manual, a wheat project report for Oromia, and a teff disease review. They have not been validated against cases. The ranking is a count of matching symptom terms, not a model confidence score. Similar diseases can share symptoms, and evidence is incomplete. Next work is to review the condition mappings with local agricultural experts and gather expert-labelled cases before claiming diagnostic performance or considering supervised models.

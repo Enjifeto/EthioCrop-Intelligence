@@ -72,10 +72,12 @@ def rank_problems(
         "message": message,
         "results": candidates,
         "limitations": [
-            "The ranking counts matches to a small symptom set from the 2017 Ethiopian "
-            "QPM extension manual (R18); it has not been validated against field cases.",
+            "The ranking uses selected symptoms from an Ethiopian maize manual (R18), "
+            "an Oromia wheat project report (R19), and a teff disease review (R16); "
+            "it has not been validated against field cases.",
             "A match count is not a probability and cannot confirm a disease.",
-            "Only selected maize conditions are encoded. Wheat and teff symptom evidence is not yet included.",
+            "The evidence set is small and geographically uneven; it does not establish "
+            "prevalence or coverage across Ethiopian varieties and regions.",
             "A symptom marked not observed is shown as reported context; unselected "
             "symptoms remain unknown.",
         ],

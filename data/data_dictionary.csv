@@ -1,9 +1,9 @@
 dataset,column,meaning,data_type,unit,source
 knowledge_base,source_id,Unique identifier for a cited source,string,,docs/presentation/references.md
-knowledge_base,crop_id,Stable crop identifier,string,,data/knowledge_base/maize.json
-knowledge_base,problem_id,Stable agricultural problem identifier,string,,data/knowledge_base/maize.json
-knowledge_base,symptom_id,Stable user-observation identifier,string,,data/knowledge_base/maize.json
-knowledge_base,evidence_note,Source-bounded symptom statement,string,,R18 with page in source register
+knowledge_base,crop_id,Stable crop identifier,string,,data/knowledge_base/*.json
+knowledge_base,problem_id,Stable agricultural problem identifier,string,,data/knowledge_base/*.json
+knowledge_base,symptom_id,Stable user-observation identifier,string,,data/knowledge_base/*.json
+knowledge_base,evidence_note,Source-bounded symptom statement,string,,Problem-symptom record cites R16 R18 or R19 and a page
 prediction_history,symptom_ids_json,Symptom IDs explicitly reported observed,JSON array,,user input
 prediction_history,absent_symptom_ids_json,Explicitly reported absent symptoms; all others remain unknown,JSON array,,user input
 prediction_history,status,Outcome category without diagnostic probability,string,,project-generated

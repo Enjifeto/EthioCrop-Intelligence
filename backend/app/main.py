@@ -30,7 +30,7 @@ async def lifespan(_: FastAPI):
 app = FastAPI(
     title="EthioCrop Intelligence API",
     description=(
-        "A research prototype that ranks evidence-supported maize problem "
+        "A research prototype that ranks evidence-supported cereal problem "
         "candidates from reported symptoms. Results are not diagnoses."
     ),
     version="0.1.0",

@@ -6,7 +6,7 @@ Farmers and extension workers observe symptoms, while similar visible symptoms m
 
 ## Objective
 
-Implement and evaluate a small, explainable workflow for investigating selected maize leaf symptoms using a traceable Ethiopian agricultural reference.
+Implement and evaluate a small, explainable workflow for investigating selected symptoms across maize, wheat, and teff using traceable Ethiopian references.
 
 ## Method and architecture
 
@@ -14,7 +14,7 @@ The prototype uses a structured symptom-to-problem knowledge base, not a trained
 
 ## Demonstration
 
-1. Select maize.
+1. Select maize, wheat, or teff and review the evidence scope shown for that crop.
 2. Mark observations as seen, not seen, or unsure.
 3. Review ranked symptom overlaps and the cited pages.
 4. Review limitations and suggested expert-investigation steps.
@@ -22,13 +22,13 @@ The prototype uses a structured symptom-to-problem knowledge base, not a trained
 
 ## Evaluation completed
 
-Nine automated software tests cover endpoint responses, validation, uncertainty behavior, source detail, absent observations, database migration and repeatable seeding. The structured knowledge validator reports one source, three candidate crops, seven symptom labels, five maize problem records, and eight evidence links. The local API and frontend assets were smoke-checked.
+Eleven automated software tests cover endpoint responses, validation, uncertainty behavior, source detail, absent observations, database migration and repeatable seeding. The structured knowledge validator reports three sources, three crops, 17 symptom labels, 11 problem records, and 18 evidence links. The local API and frontend assets were smoke-checked.
 
 These checks do not measure agricultural diagnostic accuracy, calibration, or farmer usefulness. No model-performance result is claimed.
 
 ## Limitations and next research
 
-- Only five selected maize conditions and seven symptom labels are encoded, based on one 2017 QPM extension manual.
-- Wheat and teff are candidate crops only; the prototype has no symptom evidence for them.
+- Eleven selected conditions and 17 symptom labels are encoded from three sources: five maize conditions, three wheat conditions, and three teff conditions.
+- Wheat symptom claims use a project report scoped to Oromia; teff claims use a literature review. No crop has been validated against an expert-labelled diagnostic case set.
 - There is no expert-annotated case set, environmental integration, image diagnosis, or validated treatment recommendation.
 - Future evaluation should involve agricultural experts and geographically appropriate observations, define a safe referral policy, and assess false negatives and class-level behavior before expansion.

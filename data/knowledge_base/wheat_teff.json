@@ -1,0 +1,178 @@
+{
+  "sources": [
+    {
+      "id": "R16",
+      "authors": "Ashenafi Gemechu Degete",
+      "year": 2021,
+      "title": "Major Tef Diseases in Ethiopia and their Management",
+      "publisher": "International Journal of Research Studies in Agricultural Sciences, 7(2), 31-37",
+      "url": "https://doi.org/10.20431/2454-6224.0702005",
+      "scope_note": "Review of teff disease literature, including symptoms. Geographic and seasonal statements are context-specific; management recommendations are not encoded."
+    },
+    {
+      "id": "R19",
+      "authors": "ZG Environment Consultancy; Federal Democratic Republic of Ethiopia, Ministry of Agriculture, Crop Development Directorate",
+      "year": 2023,
+      "title": "Ethiopia Wheat Value Chain Development Project: Environmental and Social Impact Assessment Study Report - Oromia Region",
+      "publisher": "Ministry of Agriculture, Ethiopia",
+      "url": "https://moa.gov.et/wp-content/uploads/2024/07/ewvcdp_esia_report_for_oromia_region_may-19-2023_clean_version-for-disclosure.pdf",
+      "scope_note": "Second-draft project environmental assessment report with wheat disease symptom descriptions on pages 323-326. Use as Oromia project-reference evidence; it does not establish prevalence or prototype validity elsewhere."
+    }
+  ],
+  "crops": [
+    {
+      "id": "wheat",
+      "name": "Wheat",
+      "evidence_scope": "Selected symptom descriptions from an Ethiopia MoA project report for Oromia (R19)."
+    },
+    {
+      "id": "teff",
+      "name": "Teff",
+      "evidence_scope": "Selected symptoms from an Ethiopian teff disease review (R16); management claims are not encoded."
+    }
+  ],
+  "symptoms": [
+    {
+      "id": "yellow_stripe_blisters",
+      "label": "Yellow blister-like lesions arranged in stripes"
+    },
+    {
+      "id": "tan_elongated_wheat_lesions",
+      "label": "Tan, elongated lesions on wheat leaves"
+    },
+    {
+      "id": "dark_septoria_specks",
+      "label": "Dark specks visible within wheat leaf lesions"
+    },
+    {
+      "id": "wheat_damaged_spikelets",
+      "label": "One or more wheat spikelets are tan or light brown"
+    },
+    {
+      "id": "orange_glume_growth",
+      "label": "Orange fungal growth on a wheat glume"
+    },
+    {
+      "id": "chalky_shriveled_wheat_kernels",
+      "label": "Wheat kernels appear shriveled or chalky white"
+    },
+    {
+      "id": "teff_rust_pustules",
+      "label": "Reddish-brown pustules on teff leaves"
+    },
+    {
+      "id": "dark_teff_head_smudge",
+      "label": "Dark brown growth or spores on a teff head"
+    },
+    {
+      "id": "small_teff_eye_spots",
+      "label": "Small gray-brown oval or circular spots on teff leaves"
+    },
+    {
+      "id": "pale_center_dark_spot_margin",
+      "label": "Pale spot centers with dark brown margins"
+    }
+  ],
+  "problems": [
+    {
+      "id": "wheat_stripe_rust",
+      "crop_id": "wheat",
+      "name": "Wheat stripe rust",
+      "source_id": "R19",
+      "source_pages": "324",
+      "description": "Candidate for investigation based on reported wheat symptoms; the cited description is from an Oromia project report.",
+      "symptoms": [
+        {
+          "symptom_id": "yellow_stripe_blisters",
+          "evidence_note": "The Ministry project report describes yellow, blister-like lesions arranged in stripes, most commonly on leaves."
+        }
+      ]
+    },
+    {
+      "id": "wheat_septoria_blotch",
+      "crop_id": "wheat",
+      "name": "Wheat Septoria tritici blotch",
+      "source_id": "R19",
+      "source_pages": "324",
+      "description": "Candidate for investigation based on reported wheat leaf symptoms.",
+      "symptoms": [
+        {
+          "symptom_id": "tan_elongated_wheat_lesions",
+          "evidence_note": "The Ministry project report describes tan, elongated leaf lesions; yellow margins vary by variety."
+        },
+        {
+          "symptom_id": "dark_septoria_specks",
+          "evidence_note": "The report notes dark fungal reproductive structures within lesions, sometimes visible without magnification."
+        }
+      ]
+    },
+    {
+      "id": "wheat_fusarium_head_blight",
+      "crop_id": "wheat",
+      "name": "Wheat Fusarium head blight",
+      "source_id": "R19",
+      "source_pages": "326",
+      "description": "Candidate for investigation based on head and kernel observations; field confirmation may be needed.",
+      "symptoms": [
+        {
+          "symptom_id": "wheat_damaged_spikelets",
+          "evidence_note": "The report describes tan or light-brown lesions affecting one or more wheat spikelets."
+        },
+        {
+          "symptom_id": "orange_glume_growth",
+          "evidence_note": "The report notes that some affected spikelets show orange fungal growth along the lower glume."
+        },
+        {
+          "symptom_id": "chalky_shriveled_wheat_kernels",
+          "evidence_note": "The report describes grain as often shriveled with a white, chalky appearance; some kernels may be pink."
+        }
+      ]
+    },
+    {
+      "id": "teff_leaf_rust",
+      "crop_id": "teff",
+      "name": "Teff leaf rust",
+      "source_id": "R16",
+      "source_pages": "32",
+      "description": "Candidate for investigation; the review describes strong variation by location, season, and crop stage.",
+      "symptoms": [
+        {
+          "symptom_id": "teff_rust_pustules",
+          "evidence_note": "The review describes larger-than-wheat rust pustules, often on the upper surfaces of older lower leaves; spores are reddish brown."
+        }
+      ]
+    },
+    {
+      "id": "teff_head_smudge",
+      "crop_id": "teff",
+      "name": "Teff head smudge",
+      "source_id": "R16",
+      "source_pages": "33",
+      "description": "Candidate for investigation based on visible teff head symptoms.",
+      "symptoms": [
+        {
+          "symptom_id": "dark_teff_head_smudge",
+          "evidence_note": "The review describes dark-brown mycelial mats and spores on diseased teff heads."
+        }
+      ]
+    },
+    {
+      "id": "teff_zonate_eye_spot",
+      "crop_id": "teff",
+      "name": "Teff zonate eye spot",
+      "source_id": "R16",
+      "source_pages": "33",
+      "description": "Candidate for investigation based on leaf spots; the review notes related hosts beyond teff, so this appearance is not uniquely diagnostic.",
+      "symptoms": [
+        {
+          "symptom_id": "small_teff_eye_spots",
+          "evidence_note": "The review describes numerous small gray-brown oval or circular spots on the upper surface of green teff leaves."
+        },
+        {
+          "symptom_id": "pale_center_dark_spot_margin",
+          "evidence_note": "The spot centers fade to light gray or straw color and develop distinct dark-brown margins; tissue between spots can appear bleached."
+        }
+      ]
+    }
+  ]
+}

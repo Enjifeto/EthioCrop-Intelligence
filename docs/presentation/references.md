@@ -62,6 +62,9 @@ Accessed 4 December 2026 unless noted otherwise. This register distinguishes sou
 <a id="r18"></a>
 **Teklewold, A., Kelemu, K., Tadesse, A., & Wegary, D.** (2017). *A Quality Protein Maize (QPM) Manual for Agricultural Extension Workers in Ethiopia.* CIMMYT, Addis Ababa. [Manual PDF](https://nume.cimmyt.org/wp-content/uploads/sites/15/2018/02/A-Quality-Protein-Maize-QPM-manual-for-agricltural-extension-workers-in-Ethiopia.pdf). Pages 23–26 describe maize turcicum leaf blight, gray leaf spot, common leaf rust, maize streak virus, and maize lethal necrosis. The symptom descriptions support the initial prototype's symptom vocabulary. The manual is specific to QPM extension and dates from 2017; management advice requires current local review before display.
 
+<a id="r19"></a>
+**Federal Democratic Republic of Ethiopia, Ministry of Agriculture, Crop Development Directorate.** (2023). *Ethiopia Wheat Value Chain Development Project: Environmental and Social Impact Assessment Study Report - Oromia Region.* Prepared by ZG Environment Consultancy for the Ministry of Agriculture; the PDF identifies as a second-draft report. [Report PDF](https://moa.gov.et/wp-content/uploads/2024/07/ewvcdp_esia_report_for_oromia_region_may-19-2023_clean_version-for-disclosure.pdf). Pages 323-326 describe wheat rust, Septoria tritici blotch, and Fusarium head blight symptoms. Use as scoped Oromia project-reference evidence; it does not establish nationwide prevalence or validate this prototype.
+
 ## Source-use notes
 
 - R1 supports the crop shortlisting rationale only for its stated season and survey coverage.
@@ -76,4 +79,5 @@ Accessed 4 December 2026 unless noted otherwise. This register distinguishes sou
 - R16 supports teff disease literature review; do not turn its older, context-specific management discussion into an unconditional prescription.
 - R17 is a third-party audit of the candidate maize archive and supports excluding it from the first supervised benchmark; it does not establish performance for EthioCrop Intelligence.
 - R18 supports the first maize symptom descriptions and identification vocabulary; it does not validate the prototype's ranking accuracy or justify current pesticide advice.
+- R19 supports selected wheat symptom descriptions. Its disease section is project-context reference material for Oromia, not independent evidence of current prevalence or prototype performance.
 - No project model performance or farmer-utility result is reported in this register.

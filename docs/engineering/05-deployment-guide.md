@@ -16,7 +16,7 @@ python -m pip install -r requirements.txt
 python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open `http://127.0.0.1:8000`. The SQLite database is initialized from `data/knowledge_base/maize.json` at startup. Set `ETHIOCROP_DB_PATH` to choose another database path. The API documentation is at `/docs`.
+Open `http://127.0.0.1:8000`. The SQLite database is initialized from the JSON files in `data/knowledge_base/` at startup. Set `ETHIOCROP_DB_PATH` to choose another database path. The API documentation is at `/docs`.
 
 ## Verification
 

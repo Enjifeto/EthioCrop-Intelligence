@@ -31,6 +31,8 @@ class PrototypeApiTests(unittest.TestCase):
         crops = self.client.get("/api/crops").json()
         self.assertEqual({crop["id"] for crop in crops}, {"maize", "wheat", "teff"})
         self.assertEqual(len(self.client.get("/api/problems?crop_id=maize").json()), 5)
+        self.assertEqual(len(self.client.get("/api/problems?crop_id=wheat").json()), 3)
+        self.assertEqual(len(self.client.get("/api/problems?crop_id=teff").json()), 3)
         detail = self.client.get("/api/problems/maize_gray_leaf_spot")
         self.assertEqual(detail.status_code, 200)
         self.assertIn("bounded by leaf veins", detail.json()["symptoms"][0]["label"])
@@ -47,6 +49,18 @@ class PrototypeApiTests(unittest.TestCase):
         self.assertEqual(body["results"][0]["source"]["id"], "R18")
         self.assertEqual(body["results"][0]["source"]["pages"], "23")
         self.assertIn("not a probability", body["limitations"][1])
+
+    def test_wheat_and_teff_candidates_are_source_linked(self) -> None:
+        wheat = self.client.post("/api/predictions", json={
+            "crop_id": "wheat", "symptom_ids": ["yellow_stripe_blisters"]
+        }).json()
+        self.assertEqual(wheat["results"][0]["name"], "Wheat stripe rust")
+        self.assertEqual(wheat["results"][0]["source"]["id"], "R19")
+        teff = self.client.post("/api/predictions", json={
+            "crop_id": "teff", "symptom_ids": ["dark_teff_head_smudge"]
+        }).json()
+        self.assertEqual(teff["results"][0]["name"], "Teff head smudge")
+        self.assertEqual(teff["results"][0]["source"]["id"], "R16")
 
     def test_explicit_absence_is_context_and_history_detail_is_retrievable(self) -> None:
         response = self.client.post("/api/predictions", json={
@@ -77,8 +91,8 @@ class PrototypeApiTests(unittest.TestCase):
 
     def test_knowledge_file_and_documented_sql_schema_are_valid(self) -> None:
         knowledge = load_knowledge()
-        self.assertEqual(len(knowledge["sources"]), 1)
-        self.assertEqual(len(knowledge["problems"]), 5)
+        self.assertEqual(len(knowledge["sources"]), 3)
+        self.assertEqual(len(knowledge["problems"]), 11)
         schema_path = Path(__file__).resolve().parents[2] / "database" / "schema.sql"
         with closing(sqlite3.connect(":memory:")) as connection:
             connection.executescript(schema_path.read_text(encoding="utf-8"))

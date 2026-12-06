@@ -4,6 +4,7 @@ const cropSelect = document.querySelector("#crop");
 const symptomsBox = document.querySelector("#symptom-list");
 const resultsBox = document.querySelector("#results");
 const historyBox = document.querySelector("#history");
+let cropRecords = [];
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -20,12 +21,17 @@ async function getJson(url, options) {
 }
 
 async function loadCrops() {
-    const crops = await getJson("/api/crops");
-    cropSelect.innerHTML = crops.map((crop) => {
-        const coverage = crop.id === "maize" ? "" : " - evidence not yet encoded";
-        return `<option value="${escapeHtml(crop.id)}">${escapeHtml(crop.name)}${coverage}</option>`;
-    }).join("");
+    cropRecords = await getJson("/api/crops");
+    cropSelect.innerHTML = cropRecords.map((crop) =>
+        `<option value="${escapeHtml(crop.id)}">${escapeHtml(crop.name)}</option>`
+    ).join("");
+    updateCropScope();
     await loadSymptoms();
+}
+
+function updateCropScope() {
+    const crop = cropRecords.find((record) => record.id === cropSelect.value);
+    document.querySelector("#crop-scope").textContent = crop?.evidence_scope || "";
 }
 
 async function loadSymptoms() {
@@ -72,6 +78,7 @@ function renderResult(data) {
 }
 
 document.querySelector("#crop").addEventListener("change", () => {
+    updateCropScope();
     loadSymptoms().catch(showError);
 });
 

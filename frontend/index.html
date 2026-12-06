@@ -291,10 +291,10 @@
     </header>
     <main>
         <section class="hero">
-            <div class="eyebrow">Research prototype · maize symptom explorer</div>
+            <div class="eyebrow">Research prototype - cereal symptom explorer</div>
             <h1>Start with what you can observe.</h1>
-            <p class="muted">Choose a crop and the symptoms you see. The system compares them with a small, cited
-                Ethiopian extension reference and shows what to investigate next.</p>
+            <p class="muted">Choose a crop and report what you see. The system compares those observations with a
+                small, cited evidence base and shows what to investigate next.</p>
         </section>
         <div class="layout">
             <section class="card" aria-labelledby="form-title">
@@ -302,8 +302,9 @@
                 <form id="check-form">
                     <label for="crop">Crop</label><select id="crop" required></select>
                     <fieldset>
-                        <legend class="muted">Select all symptoms you have observed. Leave unchecked if unsure.</legend>
+                        <legend class="muted">For each symptom, choose seen, not seen, or unsure.</legend>
                         <div class="symptoms" id="symptom-list"></div>
+                        <p class="muted" id="crop-scope" role="status"></p>
                     </fieldset>
                     <label for="notes">Additional notes <span class="muted">(optional)</span></label>
                     <textarea id="notes" rows="3" maxlength="500"
@@ -319,11 +320,7 @@
                 <div id="history"></div>
             </section>
         </div>
-        <footer>Symptom descriptions: Teklewold et al. (2017), <em>A Quality Protein Maize Manual for Agricultural
-                Extension Workers in Ethiopia</em>, pp. 23–26. <a
-                href="https://nume.cimmyt.org/wp-content/uploads/sites/15/2018/02/A-Quality-Protein-Maize-QPM-manual-for-agricltural-extension-workers-in-Ethiopia.pdf"
-                target="_blank" rel="noreferrer">Open source manual</a>. Ranking is unvalidated and does not indicate
-            probability.</footer>
+        <footer>Selected evidence: maize, Teklewold et al. (2017), R18; wheat, Ethiopia Ministry of Agriculture Oromia report (2023), R19; teff, Degete (2021), R16. Sources are listed in <a href="https://github.com/Enjifeto/EthioCrop-Intelligence/blob/main/docs/presentation/references.md" target="_blank" rel="noreferrer">the source register</a>. Ranking is unvalidated and does not indicate probability.</footer>
     </main>
     <script src="/app.js" defer></script>
 </body>

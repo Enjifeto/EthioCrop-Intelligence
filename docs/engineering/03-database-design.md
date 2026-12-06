@@ -1,6 +1,6 @@
 # Database design — prototype
 
-The local SQLite database stores normalized source and knowledge records alongside prediction history. `database/schema.sql` documents the schema; startup seeds it idempotently from `data/knowledge_base/maize.json`.
+The local SQLite database stores normalized source and knowledge records alongside prediction history. `database/schema.sql` documents the schema; startup validates and seeds the crop-grouped JSON files in `data/knowledge_base/` idempotently.
 
 | Table | Purpose |
 |---|---|

@@ -20,6 +20,10 @@ The initial disease shortlist contains ten candidates:
 
 These candidates require per-condition source review before knowledge-base inclusion. The survey evidence is regional and does not establish prevalence or diagnostic coverage elsewhere.
 
+## Implemented evidence slice
+
+The current prototype encodes 11 selected problems: five maize conditions sourced to R18, three wheat conditions sourced to R19, and three teff conditions sourced to R16. This working set includes common maize leaf rust from R18 while the original common-smut candidate remains unencoded pending symptom-specific review. The wheat source is an Oromia project report and the teff source is a 2021 review; neither establishes nationwide diagnostic validity. These records are candidates for investigation, not confirmed diagnoses.
+
 ## Intended users and geographic boundary
 
 For planning, assume an Ethiopia-wide classroom prototype for extension workers. This is an unconfirmed planning assumption, not a validated user requirement. The first research evidence is geographically uneven: wheat evidence includes Holeta and southeastern Ethiopia; the maize/teff field survey covers Buno Bedele, Ilu Aba Bor, and Jimma zones. A national user interface must not imply nationwide validation. Narrow the region if user research or project constraints identify a specific location.

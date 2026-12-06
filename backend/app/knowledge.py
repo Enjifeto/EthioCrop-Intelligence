@@ -4,12 +4,21 @@ import json
 from pathlib import Path
 from typing import Any
 
-KNOWLEDGE_PATH = Path(__file__).resolve().parents[2] / "data" / "knowledge_base" / "maize.json"
+KNOWLEDGE_DIRECTORY = Path(__file__).resolve().parents[2] / "data" / "knowledge_base"
 
 
 def load_knowledge() -> dict[str, list[dict[str, Any]]]:
-    with KNOWLEDGE_PATH.open(encoding="utf-8") as source_file:
-        knowledge = json.load(source_file)
+    knowledge: dict[str, list[dict[str, Any]]] = {
+        "sources": [], "crops": [], "symptoms": [], "problems": []
+    }
+    knowledge_paths = sorted(KNOWLEDGE_DIRECTORY.glob("*.json"))
+    if not knowledge_paths:
+        raise ValueError(f"No knowledge JSON files found in {KNOWLEDGE_DIRECTORY}")
+    for path in knowledge_paths:
+        with path.open(encoding="utf-8") as source_file:
+            crop_knowledge = json.load(source_file)
+        for collection_name in knowledge:
+            knowledge[collection_name].extend(crop_knowledge[collection_name])
     return validate_knowledge(knowledge)
 
 

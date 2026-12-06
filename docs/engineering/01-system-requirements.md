@@ -2,7 +2,7 @@
 
 ## User need
 
-Help a farmer or extension worker organize visible maize symptoms, compare them with traceable reference evidence, and decide what information to bring to an agricultural expert. The system is not intended to make a confirmed diagnosis.
+Help a farmer or extension worker organize visible symptoms for selected cereal crops, compare them with traceable reference evidence, and decide what information to bring to an agricultural expert. The system is not intended to make a confirmed diagnosis.
 
 ## Functional requirements
 
@@ -33,4 +33,4 @@ Help a farmer or extension worker organize visible maize symptoms, compare them 
 
 ## User and geography assumptions
 
-The intended user and first demonstration area remain provisional. Current symptom evidence is selected from the 2017 Ethiopia-focused QPM manual cited as R18. This does not establish coverage across Ethiopian varieties, regions, or all maize production systems.
+The intended user and first demonstration area remain provisional. Current symptom evidence is selected from a 2017 Ethiopia-focused QPM maize manual (R18), a second-draft wheat project report for Oromia (R19), and a 2021 teff disease review (R16). This does not establish coverage across Ethiopian varieties, regions, or seasons.
