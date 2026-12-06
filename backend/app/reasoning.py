@@ -1,45 +1,83 @@
-"""Transparent symptom overlap ranking; intentionally not a probability model."""
+"""Transparent evidence overlap ranking; this does not estimate probability."""
 
-from .knowledge import PROBLEMS
+from .database import list_problems
 
 
-def rank_problems(crop_id: str, observed_symptoms: list[str]) -> dict[str, object]:
+def rank_problems(
+    crop_id: str,
+    observed_symptoms: list[str],
+    absent_symptoms: list[str] | None = None,
+) -> dict[str, object]:
     observed = set(observed_symptoms)
+    reported_absent = set(absent_symptoms or [])
     candidates = []
-    for problem in PROBLEMS:
-        if problem["crop_id"] != crop_id:
+    for problem in list_problems(crop_id):
+        symptom_by_id = {item["id"]: item for item in problem["symptoms"]}
+        matched_ids = observed.intersection(symptom_by_id)
+        absent_ids = reported_absent.intersection(symptom_by_id)
+        if not matched_ids:
             continue
-        supported = sorted(observed.intersection(problem["symptoms"]))
-        if supported:
-            symptom_labels = [
-                symptom_id.replace("_", " ") for symptom_id in supported
-            ]
-            candidates.append({
-                "problem_id": problem["id"],
-                "name": problem["name"],
-                "matched_symptoms": symptom_labels,
-                "evidence_note": problem["evidence_note"],
-                "source": problem["source"],
-                "match_count": len(supported),
-            })
+        candidates.append({
+            "problem_id": problem["id"],
+            "name": problem["name"],
+            "description": problem["description"],
+            "matched_symptoms": [
+                symptom_by_id[item]["label"] for item in sorted(matched_ids)
+            ],
+            "supporting_evidence": [
+                {
+                    "symptom": symptom_by_id[item]["label"],
+                    "note": symptom_by_id[item]["evidence_note"],
+                }
+                for item in sorted(matched_ids)
+            ],
+            "reported_absent_symptoms": [
+                {
+                    "symptom": symptom_by_id[item]["label"],
+                    "note": symptom_by_id[item]["evidence_note"],
+                }
+                for item in sorted(absent_ids)
+            ],
+            "match_count": len(matched_ids),
+            "source": {
+                "id": problem["source_id"],
+                "title": problem["source_title"],
+                "pages": problem["source_pages"],
+                "url": problem["source_url"],
+            },
+        })
     candidates.sort(key=lambda item: (-int(item["match_count"]), str(item["name"])))
+
     if not observed:
         status = "insufficient_information"
-        message = "Select one or more observed symptoms to compare with the evidence base."
+        message = (
+            "Select one or more symptoms you observed. Symptoms marked not observed "
+            "do not identify a problem on their own."
+        )
     elif not candidates:
         status = "no_supported_match"
-        message = "No currently encoded maize problem matches the selected symptoms. Ask an agricultural expert to assess the crop."
+        message = (
+            "No currently encoded problem matches the observed symptoms. "
+            "Ask an agricultural expert to assess the crop."
+        )
     else:
         status = "candidates_found"
-        message = "These are symptom overlaps for investigation, not diagnoses. Similar problems may share symptoms."
+        message = (
+            "These are evidence overlaps to investigate, not diagnoses. "
+            "Similar problems may share symptoms."
+        )
+
     return {
         "status": status,
         "message": message,
         "results": candidates,
         "limitations": [
-            "Ranking counts matches to a small, 2017 Ethiopian QPM extension manual (R18); it has not been clinically or field validated.",
-            "A symptom match is not a probability or confidence estimate and cannot confirm a disease.",
-            "This first symptom set covers selected maize conditions only; wheat and teff evidence has not yet been encoded.",
+            "The ranking counts matches to a small symptom set from the 2017 Ethiopian "
+            "QPM extension manual (R18); it has not been validated against field cases.",
+            "A match count is not a probability and cannot confirm a disease.",
+            "Only selected maize conditions are encoded. Wheat and teff symptom evidence is not yet included.",
+            "A symptom marked not observed is shown as reported context; unselected "
+            "symptoms remain unknown.",
         ],
         "next_steps": [
             "Record when symptoms began and whether they are spreading across plants.",

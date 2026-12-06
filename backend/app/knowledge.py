@@ -1,45 +1,33 @@
-"""Small, source-linked starter knowledge base; claims cite references.md."""
+"""Load and validate the reviewed, version-controlled starter knowledge data."""
 
-CROPS = [
-    {"id": "maize", "name": "Maize", "evidence_scope": "Ethiopian extension manual; QPM context"},
-    {"id": "wheat", "name": "Wheat", "evidence_scope": "Candidate crop; symptom knowledge not yet encoded"},
-    {"id": "teff", "name": "Teff", "evidence_scope": "Candidate crop; symptom knowledge not yet encoded"},
-]
+import json
+from pathlib import Path
+from typing import Any
 
-SYMPTOMS = [
-    {"id": "elongated_brown_lesions", "label": "Long, brown leaf lesions"},
-    {"id": "narrow_vein_limited_lesions", "label": "Narrow lesions bounded by leaf veins"},
-    {"id": "orange_leaf_pustules", "label": "Small orange or brown raised spots"},
-    {"id": "pale_vein_parallel_streaks", "label": "Pale streaks running parallel to leaf veins"},
-    {"id": "leaf_chlorotic_mottling", "label": "Yellow mottling on leaves"},
-    {"id": "stunting", "label": "Plant growth appears stunted"},
-    {"id": "lesions_coalesce", "label": "Leaf lesions merge into larger dead areas"},
-]
+KNOWLEDGE_PATH = Path(__file__).resolve().parents[2] / "data" / "knowledge_base" / "maize.json"
 
-PROBLEMS = [
-    {
-        "id": "maize_turcicum_leaf_blight", "crop_id": "maize", "name": "Turcicum leaf blight",
-        "symptoms": ["elongated_brown_lesions", "lesions_coalesce"], "source": "R18, pp. 23",
-        "evidence_note": "The Ethiopian QPM manual describes small diamond-shaped lesions elongating, with light-brown centers and reddish-brown borders; lesions can merge.",
-    },
-    {
-        "id": "maize_gray_leaf_spot", "crop_id": "maize", "name": "Gray leaf spot",
-        "symptoms": ["narrow_vein_limited_lesions"], "source": "R18, pp. 23",
-        "evidence_note": "The manual describes pale-brown, gray-to-tan, narrow rectangular lesions restricted by veins.",
-    },
-    {
-        "id": "maize_common_leaf_rust", "crop_id": "maize", "name": "Common leaf rust",
-        "symptoms": ["orange_leaf_pustules"], "source": "R18, pp. 24",
-        "evidence_note": "The manual describes small round-to-oval brown or orange pustules on the upper leaf surface.",
-    },
-    {
-        "id": "maize_streak_virus", "crop_id": "maize", "name": "Maize streak virus",
-        "symptoms": ["pale_vein_parallel_streaks", "stunting"], "source": "R18, pp. 24",
-        "evidence_note": "The manual describes pale streaks parallel to leaf veins and notes stunting in affected plants.",
-    },
-    {
-        "id": "maize_lethal_necrosis", "crop_id": "maize", "name": "Maize lethal necrosis (candidate)",
-        "symptoms": ["leaf_chlorotic_mottling", "stunting"], "source": "R18, pp. 25–26",
-        "evidence_note": "The manual describes chlorotic mottling and stunting among MLN symptoms. These signs are not specific enough to diagnose MLN.",
-    },
-]
+
+def load_knowledge() -> dict[str, list[dict[str, Any]]]:
+    with KNOWLEDGE_PATH.open(encoding="utf-8") as source_file:
+        knowledge = json.load(source_file)
+    symptom_ids = {item["id"] for item in knowledge["symptoms"]}
+    problem_ids = set()
+    for problem in knowledge["problems"]:
+        if problem["id"] in problem_ids:
+            raise ValueError(f"Duplicate problem ID: {problem['id']}")
+        problem_ids.add(problem["id"])
+        if problem["crop_id"] not in {crop["id"] for crop in knowledge["crops"]}:
+            raise ValueError(f"Unknown crop for problem {problem['id']}")
+        if problem["source_id"] not in {source["id"] for source in knowledge["sources"]}:
+            raise ValueError(f"Unknown source for problem {problem['id']}")
+        for relation in problem["symptoms"]:
+            if relation["symptom_id"] not in symptom_ids:
+                raise ValueError(f"Unknown symptom for problem {problem['id']}")
+    return knowledge
+
+
+KNOWLEDGE = load_knowledge()
+CROPS = KNOWLEDGE["crops"]
+SYMPTOMS = KNOWLEDGE["symptoms"]
+PROBLEMS = KNOWLEDGE["problems"]
+SOURCES = KNOWLEDGE["sources"]

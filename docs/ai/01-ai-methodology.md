@@ -2,11 +2,11 @@
 
 ## Method
 
-Because an audited, representative labeled dataset has not been adopted, the first baseline is deterministic knowledge-based ranking. For each crop-eligible problem, it intersects user-reported symptom IDs with the source-linked symptom list and sorts by the number of matches. Unreported symptoms are unknown, not absent. Ties use problem name for deterministic output.
+Because an audited, representative labeled dataset has not been adopted, the first baseline is deterministic knowledge-based ranking. For each crop-eligible problem, it intersects user-reported observed symptom IDs with the source-linked symptom list and sorts by the number of matches. A user can separately state a symptom was not observed; that is shown as context and is not used to rule out a condition. Unselected symptoms remain unknown. Ties use problem name for deterministic output.
 
 ## Explanation and uncertainty
 
-Each result includes matched observations, an evidence note, and a reference ID. The response states that this is not a diagnosis and gives no probability. With no selected symptoms it asks for more information; with no supported matches it recommends expert assessment. The first symptom vocabulary is limited to selected maize conditions from source R18 and has not been evaluated against farmer cases.
+Each result includes matched observations, per-symptom evidence notes, source pages and URL, and explicitly reported absent symptoms. The response states that this is not a diagnosis and gives no probability. With no observed symptoms it asks for more information; with no supported matches it recommends expert assessment. The first symptom vocabulary is limited to selected maize conditions from source R18 and has not been evaluated against farmer cases.
 
 ## Evaluation boundary
 

@@ -1,0 +1,63 @@
+{
+  "sources": [
+    {
+      "id": "R18",
+      "authors": "Adefris Teklewold, Kaleb Kelemu, Abraham Tadesse, and Dagne Wegary",
+      "year": 2017,
+      "title": "A Quality Protein Maize (QPM) Manual for Agricultural Extension Workers in Ethiopia",
+      "publisher": "CIMMYT, Addis Ababa",
+      "url": "https://nume.cimmyt.org/wp-content/uploads/sites/15/2018/02/A-Quality-Protein-Maize-QPM-manual-for-agricltural-extension-workers-in-Ethiopia.pdf",
+      "scope_note": "Symptom descriptions are used for a limited maize investigation prototype. The manual is QPM-specific and dated 2017; it does not validate this prototype."
+    }
+  ],
+  "crops": [
+    {"id": "maize", "name": "Maize", "evidence_scope": "Selected symptoms from an Ethiopia-focused QPM extension manual (R18)."},
+    {"id": "wheat", "name": "Wheat", "evidence_scope": "Candidate crop; reviewed symptom evidence not yet encoded."},
+    {"id": "teff", "name": "Teff", "evidence_scope": "Candidate crop; reviewed symptom evidence not yet encoded."}
+  ],
+  "symptoms": [
+    {"id": "elongated_brown_lesions", "label": "Long, brown leaf lesions"},
+    {"id": "narrow_vein_limited_lesions", "label": "Narrow lesions bounded by leaf veins"},
+    {"id": "orange_leaf_pustules", "label": "Small orange or brown raised spots"},
+    {"id": "pale_vein_parallel_streaks", "label": "Pale streaks running parallel to leaf veins"},
+    {"id": "leaf_chlorotic_mottling", "label": "Yellow mottling on leaves"},
+    {"id": "stunting", "label": "Plant growth appears stunted"},
+    {"id": "lesions_coalesce", "label": "Leaf lesions merge into larger dead areas"}
+  ],
+  "problems": [
+    {
+      "id": "maize_turcicum_leaf_blight", "crop_id": "maize", "name": "Turcicum leaf blight", "source_id": "R18", "source_pages": "23",
+      "description": "Candidate for investigation based on reported leaf symptoms.",
+      "symptoms": [
+        {"symptom_id": "elongated_brown_lesions", "evidence_note": "The manual describes diamond-shaped lesions that elongate, with light-brown centers and reddish-brown borders."},
+        {"symptom_id": "lesions_coalesce", "evidence_note": "The manual notes that lesions may merge and affect larger areas of leaf tissue."}
+      ]
+    },
+    {
+      "id": "maize_gray_leaf_spot", "crop_id": "maize", "name": "Gray leaf spot", "source_id": "R18", "source_pages": "23",
+      "description": "Candidate for investigation based on reported leaf symptoms.",
+      "symptoms": [{"symptom_id": "narrow_vein_limited_lesions", "evidence_note": "The manual describes pale-brown or gray-to-tan, narrow rectangular lesions restricted by veins."}]
+    },
+    {
+      "id": "maize_common_leaf_rust", "crop_id": "maize", "name": "Common leaf rust", "source_id": "R18", "source_pages": "24",
+      "description": "Candidate for investigation based on reported leaf symptoms.",
+      "symptoms": [{"symptom_id": "orange_leaf_pustules", "evidence_note": "The manual describes small round-to-oval brown or orange pustules on the upper leaf surface."}]
+    },
+    {
+      "id": "maize_streak_virus", "crop_id": "maize", "name": "Maize streak virus", "source_id": "R18", "source_pages": "24",
+      "description": "Candidate for investigation based on reported leaf symptoms.",
+      "symptoms": [
+        {"symptom_id": "pale_vein_parallel_streaks", "evidence_note": "The manual describes pale streaks running parallel to the leaf veins."},
+        {"symptom_id": "stunting", "evidence_note": "The manual reports stunting among possible symptoms."}
+      ]
+    },
+    {
+      "id": "maize_lethal_necrosis", "crop_id": "maize", "name": "Maize lethal necrosis", "source_id": "R18", "source_pages": "25-26",
+      "description": "Candidate only; the listed symptoms are nonspecific and cannot identify MLN on their own.",
+      "symptoms": [
+        {"symptom_id": "leaf_chlorotic_mottling", "evidence_note": "The manual describes chlorotic mottling among MLN symptoms."},
+        {"symptom_id": "stunting", "evidence_note": "The manual reports stunting among possible symptoms; this sign is nonspecific."}
+      ]
+    }
+  ]
+}

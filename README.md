@@ -5,9 +5,10 @@ EthioCrop Intelligence is a research prototype for helping users investigate cro
 ## Current working slice
 
 - Responsive browser interface for entering crop observations.
-- FastAPI endpoints for health, crops, problems, symptoms, predictions, and history.
+- FastAPI endpoints for health, crops, problems, symptoms, predictions, and history detail.
 - A transparent symptom-overlap baseline for five maize problem candidates, sourced to an Ethiopian extension manual (R18 in the source register).
-- SQLite prediction history stored locally.
+- A source-controlled evidence file at `data/knowledge_base/maize.json`, validated and seeded into SQLite tables for crops, problems, symptoms, sources, and problem-symptom evidence. Prediction history is also stored in SQLite.
+- Users can state that a symptom was seen, not seen, or are unsure. Unselected symptoms remain unknown.
 - Wheat and teff are listed as future candidate crops, but their symptom knowledge is not encoded yet.
 - No trained ML model, measured accuracy, calibrated probability, pesticide prescription, or claim of national validation.
 
@@ -30,9 +31,11 @@ Open <http://127.0.0.1:8000>. Interactive API documentation is at <http://127.0.
 
 ```powershell
 python -m unittest discover -s backend/tests -v
+python scripts/prepare_data.py
+node --check frontend/app.js
 ```
 
-The tests check the health and crop endpoints, cited symptom ranking, insufficient evidence, input validation, and SQLite history. They do not measure agricultural diagnostic accuracy or field usefulness.
+The tests check API responses, source-linked ranking, insufficient evidence, explicit missing symptoms, input validation, database migration and seeding. The knowledge validator checks the structured evidence file. These checks do not measure agricultural diagnostic accuracy or field usefulness.
 
 ## Data and local storage
 
@@ -40,14 +43,14 @@ Original datasets belong under `data/raw/` and are excluded from Git. The SQLite
 
 ## Project structure
 
-- `backend/app/`: API routes, schemas, evidence set, symptom ranking, and SQLite persistence.
+- `backend/app/`: API routes, schemas, knowledge validation, symptom ranking, and SQLite persistence.
 - `backend/tests/`: endpoint and reasoning behavior checks.
-- `database/`: planned relational schema documents/scripts.
-- `data/`: data pipeline areas and dictionary.
+- `database/`: SQLite relational schema.
+- `data/knowledge_base/`: structured, source-linked agricultural evidence; `data/` also holds pipeline areas and the data dictionary.
 - `docs/research/`: project scope, problem analysis, literature, questions, and method.
 - `docs/engineering/`, `docs/ai/`: system and methodology documentation.
 - `docs/presentation/references.md`: traceable source register.
-- `frontend/`: responsive single-page interface.
+- `frontend/`: responsive single-page interface and its API client script.
 
 ## Limitations and next work
 

@@ -127,7 +127,7 @@
 
         .symptoms {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr;
             gap: 9px
         }
 
@@ -135,16 +135,40 @@
             border: 1px solid var(--line);
             border-radius: 10px;
             padding: 11px;
+            display: grid;
+            grid-template-columns: minmax(130px, 1fr) auto;
+            gap: 10px;
+            align-items: center;
+            font-size: .92rem
+        }
+
+        .symptom-options {
             display: flex;
-            gap: 9px;
-            align-items: flex-start;
-            font-size: .92rem;
+            gap: 8px;
+            color: var(--muted);
+            font-size: .82rem
+        }
+
+        .symptom-options label {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            margin: 0;
+            font-weight: 450;
             cursor: pointer
         }
 
-        .symptom input {
-            margin-top: 5px;
+        .symptom-options input {
             accent-color: var(--green)
+        }
+
+        fieldset.symptom {
+            min-width: 0
+        }
+
+        .symptom legend {
+            padding: 0;
+            font-weight: 650
         }
 
         button {
@@ -166,6 +190,12 @@
         button:disabled {
             opacity: .6;
             cursor: wait
+        }
+
+        .history-button {
+            font-size: .8rem;
+            padding: 4px 8px;
+            margin: 0 0 0 6px
         }
 
         .notice {
@@ -281,7 +311,7 @@
                     <button id="submit" type="submit">Compare observations</button>
                 </form>
                 <div class="notice"><strong>Use this as a starting point.</strong> A symptom match is not a diagnosis.
-                    This prototype does not recommend pesticide use.</div>
+                    This prototype does not recommend pesticide use. Do not enter names or contact details.</div>
             </section>
             <section class="card" aria-live="polite" aria-labelledby="results-title">
                 <h2 id="results-title">Investigation results</h2>
@@ -295,48 +325,7 @@
                 target="_blank" rel="noreferrer">Open source manual</a>. Ranking is unvalidated and does not indicate
             probability.</footer>
     </main>
-    <script>
-        const cropSelect = document.querySelector('#crop');
-        const symptomsBox = document.querySelector('#symptom-list');
-        const resultsBox = document.querySelector('#results');
-        const historyBox = document.querySelector('#history');
-        const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        async function getJson(url, options) {
-            const response = await fetch(url, options);
-            const data = await response.json();
-            if (!response.ok) throw new Error(data.detail?.message || data.detail || 'Request failed');
-            return data;
-        }
-        async function loadCrops() {
-            const crops = await getJson('/api/crops');
-            cropSelect.innerHTML = crops.map(c => `<option value="${esc(c.id)}">${esc(c.name)}${c.id !== 'maize' ? ' — evidence not yet encoded' : ''}</option>`).join('');
-            await loadSymptoms();
-        }
-        async function loadSymptoms() {
-            const symptoms = await getJson(`/api/symptoms?crop_id=${encodeURIComponent(cropSelect.value)}`);
-            symptomsBox.innerHTML = symptoms.length ? symptoms.map(s => `<label class="symptom"><input type="checkbox" value="${esc(s.id)}"><span>${esc(s.label)}</span></label>`).join('') : '<p class="empty">Symptom evidence for this crop has not been added yet. Select maize to try the current research prototype.</p>';
-        }
-        function renderResult(data) {
-            const items = data.results.map(item => `<article class="result"><h3>${esc(item.name)}</h3><span class="muted">Matched observations:</span> ${item.matched_symptoms.map(s => `<span class="tag">${esc(s)}</span>`).join('')}<small>${esc(item.evidence_note)} <a href="https://nume.cimmyt.org/wp-content/uploads/sites/15/2018/02/A-Quality-Protein-Maize-QPM-manual-for-agricltural-extension-workers-in-Ethiopia.pdf" target="_blank" rel="noreferrer">Source ${esc(item.source)}</a></small></article>`).join('');
-            resultsBox.className = '';
-            resultsBox.innerHTML = `<p><strong>${esc(data.message)}</strong></p>${items || '<p class="empty">No supported candidate was returned.</p>'}<h3>What to do next</h3><ul>${data.next_steps.map(s => `<li>${esc(s)}</li>`).join('')}</ul><details><summary>Limits of this result</summary><ul>${data.limitations.map(s => `<li>${esc(s)}</li>`).join('')}</ul></details>`;
-        }
-        document.querySelector('#crop').addEventListener('change', loadSymptoms);
-        document.querySelector('#check-form').addEventListener('submit', async event => {
-            event.preventDefault(); const button = document.querySelector('#submit'); button.disabled = true; button.textContent = 'Comparing…';
-            try {
-                const symptom_ids = [...symptomsBox.querySelectorAll('input:checked')].map(input => input.value);
-                const data = await getJson('/api/predictions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ crop_id: cropSelect.value, symptom_ids, notes: document.querySelector('#notes').value || null }) });
-                renderResult(data); await loadHistory();
-            } catch (error) { resultsBox.className = 'empty'; resultsBox.textContent = `Could not get a result: ${error.message}`; }
-            finally { button.disabled = false; button.textContent = 'Compare observations'; }
-        });
-        async function loadHistory() {
-            const history = await getJson('/api/predictions/history?limit=5');
-            historyBox.innerHTML = history.length ? `<details><summary>Recent checks (${history.length})</summary><ul>${history.map(item => `<li>${esc(new Date(item.created_at + 'Z').toLocaleString())}: ${esc(item.status.replaceAll('_', ' '))}</li>`).join('')}</ul></details>` : '';
-        }
-        Promise.all([loadCrops(), loadHistory()]).catch(error => { resultsBox.className = 'empty'; resultsBox.textContent = `The service could not load: ${error.message}`; });
-    </script>
+    <script src="/app.js" defer></script>
 </body>
 
 </html>
