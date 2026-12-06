@@ -9,7 +9,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from backend.app import database
-from backend.app.knowledge import load_knowledge
+from backend.app.knowledge import load_knowledge, validate_knowledge
 from backend.app.main import app
 
 
@@ -88,6 +88,12 @@ class PrototypeApiTests(unittest.TestCase):
                 )
             }
         self.assertTrue({"sources", "crops", "problems", "symptoms", "problem_symptoms"}.issubset(table_names))
+
+    def test_knowledge_validator_rejects_duplicate_ids(self) -> None:
+        knowledge = load_knowledge()
+        knowledge["symptoms"].append(dict(knowledge["symptoms"][0]))
+        with self.assertRaisesRegex(ValueError, "Duplicate IDs in symptoms"):
+            validate_knowledge(knowledge)
 
     def test_existing_history_schema_is_migrated_without_losing_records(self) -> None:
         self.client_context.__exit__(None, None, None)
