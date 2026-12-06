@@ -22,7 +22,7 @@ The prototype uses a structured symptom-to-problem knowledge base, not a trained
 
 ## Evaluation completed
 
-Eleven automated software tests cover endpoint responses, validation, uncertainty behavior, source detail, absent observations, database migration and repeatable seeding. The structured knowledge validator reports three sources, three crops, 17 symptom labels, 11 problem records, and 18 evidence links. The local API and frontend assets were smoke-checked.
+Fourteen automated software tests cover endpoint responses, validation, uncertainty behavior, source detail, absent observations, database migration/repeatable seeding, and evaluator behavior. The structured knowledge validator reports three sources, three crops, 17 symptom labels, 11 problem records, and 18 evidence links. The local API and frontend assets were smoke-checked.
 
 These checks do not measure agricultural diagnostic accuracy, calibration, or farmer usefulness. No model-performance result is claimed.
 

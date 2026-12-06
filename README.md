@@ -35,7 +35,17 @@ python scripts/prepare_data.py
 node --check frontend/app.js
 ```
 
-The tests check API responses, source-linked ranking, insufficient evidence, explicit missing symptoms, input validation, database migration and seeding. The knowledge validator checks the structured evidence file. These checks do not measure agricultural diagnostic accuracy or field usefulness.
+The tests check API responses, source-linked ranking, insufficient evidence, explicit missing symptoms, input validation, database migration/seeding, and evaluation-metric behavior. The knowledge validator checks the structured evidence files. These checks do not measure agricultural diagnostic accuracy or field usefulness.
+
+## Expert case evaluation
+
+`data/samples/expert_case_template.csv` contains headers only. Do not treat software-test fixtures as agricultural cases. When permissioned, de-identified, expert-adjudicated cases are available, evaluate the reserved holdout split with:
+
+```powershell
+python ai/evaluation/evaluate_cases.py --cases data/processed/expert_cases.csv
+```
+
+The evaluator reports top-1/top-3 hit rates, coverage, selective accuracy, per-class metrics, and a confusion matrix. Without adjudicated holdout cases, it returns `not_evaluated` with null metrics.
 
 ## Data and local storage
 

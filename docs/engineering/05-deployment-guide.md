@@ -24,6 +24,7 @@ Open `http://127.0.0.1:8000`. The SQLite database is initialized from the JSON f
 python -m unittest discover -s backend/tests -v
 python scripts/prepare_data.py
 node --check frontend/app.js
+python ai/evaluation/evaluate_cases.py --cases data/samples/expert_case_template.csv
 ```
 
 ## Deployment boundary
